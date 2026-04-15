@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Factura - FC Barcelona</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #ddd; display: flex; justify-content: center; padding: 40px 16px; }
+
+    .invoice { background: #fff; width: 700px; box-shadow: 0 6px 32px rgba(0,0,0,0.18); }
+
+    /* ── HEADER ── */
+    .header {
+      position: relative;
+      background: #111;
+      height: 115px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+    }
+    .header svg.bg {
+      position: absolute;
+      top: 0; right: 0;
+      height: 115px;
+      width: 300px;
+    }
+    .logo-area { display: flex; align-items: center; gap: 12px; z-index: 2; }
+    .logo-box {
+      width: 42px; height: 42px; background: #e87f20;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 900; color: #fff; font-style: italic;
+    }
+    .brand-text h2 { color: #fff; font-size: 19px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    .brand-text p  { color: #999; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+    .header-right  { z-index: 2; text-align: right; }
+    .header-right h1 { color: #e87f20; font-size: 30px; font-weight: 900; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 6px; }
+    .header-right table { border-collapse: collapse; margin-left: auto; }
+    .header-right td { font-size: 11px; padding: 1px 0 1px 12px; color: #aaa; }
+    .header-right td:last-child { color: #fff; font-weight: 600; text-align: right; }
+
+    /* ── CLIENTE + PAGO ── */
+    .client-payment { display: flex; justify-content: space-between; padding: 22px 32px 14px; }
+    .invoice-to-label { color: #e87f20; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .client-name { font-size: 24px; font-weight: 800; color: #111; margin-bottom: 6px; }
+    .client-info p { font-size: 12px; color: #555; line-height: 1.75; }
+    .payment-block h4 { font-size: 13px; font-weight: 700; color: #e87f20; margin-bottom: 8px; }
+    .payment-block table { border-collapse: collapse; }
+    .payment-block td { font-size: 12px; padding: 2px 0 2px 16px; color: #444; }
+    .payment-block td:first-child { color: #888; padding-left: 0; min-width: 90px; }
+
+    /* ── TABLA ── */
+    .table-wrap { padding: 4px 32px 0; }
+    .items-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .items-table thead tr { background: #e87f20; }
+    .items-table thead td {
+      color: #fff; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.4px; padding: 10px 10px;
+    }
+    .items-table tbody tr { border-bottom: 1px solid #efefef; }
+    .items-table tbody tr:nth-child(even) { background: #f9f9f9; }
+    .items-table tbody td { font-size: 12px; color: #333; padding: 11px 10px; }
+    .col-date  { width: 100px; }
+    .col-desc  { width: auto; }
+    .col-price { width: 70px; text-align: right; }
+    .col-qty   { width: 50px; text-align: center; }
+    .col-total { width: 80px; text-align: right; }
+    thead .col-price, thead .col-qty, thead .col-total { text-align: center; }
+
+    /* ── SUBTOTALES ── */
+    .totals-wrap { padding: 10px 32px 0; display: flex; justify-content: flex-end; }
+    .totals-table { border-collapse: collapse; min-width: 230px; }
+    .totals-table td { font-size: 12px; padding: 4px 0 4px 20px; color: #555; }
+    .totals-table td:last-child { text-align: right; color: #333; font-weight: 500; min-width: 90px; }
+
+    /* ── BARRA TOTAL ── */
+    .total-bar {
+      margin: 12px 32px 0;
+      background: #e87f20;
+      padding: 11px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .total-bar .label { color: #fff; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .total-bar .amount { color: #fff; font-size: 17px; font-weight: 900; }
+
+    /* ── PIE: TRIÁNGULOS + TÉRMINOS ── */
+    .footer-shapes {
+      position: relative;
+      height: 54px;
+      margin-top: 20px;
+      overflow: hidden;
+    }
+    .footer-shapes svg {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 54px;
+    }
+
+    .terms-section { padding: 0 32px 28px; }
+    .terms-section h4 { font-size: 12px; font-weight: 700; color: #111; margin-bottom: 6px; text-transform: uppercase; }
+    .terms-section p  { font-size: 11px; color: #888; line-height: 1.65; max-width: 420px; }
+  </style>
+</head>
+<body>
+<div class="invoice">
+
+  <!-- ENCABEZADO -->
+  <div class="header">
+    <!-- Triángulos decorativos SVG en la esquina superior derecha -->
+    <svg class="bg" viewBox="0 0 300 115" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Triángulo naranja grande -->
+      <polygon points="110,0 300,0 300,115 200,115" fill="#e87f20"/>
+      <!-- Triángulo blanco delgado encima -->
+      <polygon points="80,0 120,0 210,115 170,115" fill="#ffffff" opacity="0.12"/>
+      <!-- Triángulo blanco más pequeño -->
+      <polygon points="140,0 165,0 255,115 230,115" fill="#ffffff" opacity="0.10"/>
+    </svg>
+
+    <div class="logo-area">
+      <div class="logo-box">Z</div>
+      <div class="brand-text">
+        <h2>FC Barcelona</h2>
+        <p>Eslogan del club</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <h1>Factura</h1>
+      <table>
+        <tr><td>N° Factura:</td><td>#123456</td></tr>
+        <tr><td>N° Cuenta:</td><td>1234 5678 9101</td></tr>
+        <tr><td>Fecha:</td><td>06 de abril, 2026</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- CLIENTE + MÉTODO DE PAGO -->
+  <div class="client-payment">
+    <div>
+      <p class="invoice-to-label">Facturar a:</p>
+      <p class="client-name">Lamine Yamal.</p>
+      <div class="client-info">
+        <p>Director Gerente, FC Barcelona</p>
+        <p>Teléfono: +34 600 123 456</p>
+        <p>Correo: lamine@fcbarcelona.com</p>
+      </div>
+    </div>
+    <div class="payment-block">
+      <h4>Método de Pago</h4>
+      <table>
+        <tr><td>N° Cuenta:</td><td>1234 5678 910</td></tr>
+        <tr><td>Titular:</td><td>Lamine Yamal</td></tr>
+        <tr><td>Banco:</td><td>CaixaBank</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- TABLA DE ARTÍCULOS -->
+  <div class="table-wrap">
+    <table class="items-table">
+      <thead>
+        <tr>
+          <td class="col-date">Fecha</td>
+          <td class="col-desc">Descripción del Artículo</td>
+          <td class="col-price">Precio</td>
+          <td class="col-qty">Cant.</td>
+          <td class="col-total">Total</td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>10 Ene, 2026</td>
+          <td>Diseño de Tarjeta de Presentación</td>
+          <td class="col-price">$300</td>
+          <td class="col-qty">2</td>
+          <td class="col-total">$600,00</td>
+        </tr>
+        <tr>
+          <td>10 Ene, 2026</td>
+          <td>Diseño de Volante Publicitario</td>
+          <td class="col-price">$455</td>
+          <td class="col-qty">1</td>
+          <td class="col-total">$455,00</td>
+        </tr>
+        <tr>
+          <td>10 Ene, 2026</td>
+          <td>Diseño de Interfaz de Aplicación</td>
+          <td class="col-price">$300</td>
+          <td class="col-qty">1</td>
+          <td class="col-total">$300,00</td>
+        </tr>
+        <tr>
+          <td>9 Ene, 2026</td>
+          <td>Desarrollo de Tema Web</td>
+          <td class="col-price">$150</td>
+          <td class="col-qty">3</td>
+          <td class="col-total">$450,00</td>
+        </tr>
+        <tr>
+          <td>9 Ene, 2026</td>
+          <td>Diseño de Marca Completa</td>
+          <td class="col-price">$150</td>
+          <td class="col-qty">1</td>
+          <td class="col-total">$150,00</td>
+        </tr>
+        <tr>
+          <td>8 Ene, 2026</td>
+          <td>Diseño de Logotipo Creativo</td>
+          <td class="col-price">$200</td>
+          <td class="col-qty">1</td>
+          <td class="col-total">$200,00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SUBTOTALES -->
+  <div class="totals-wrap">
+    <table class="totals-table">
+      <tr><td>Subtotal:</td><td>$3.155,00</td></tr>
+      <tr><td>Descuento:</td><td>$0,00</td></tr>
+      <tr><td>Impuesto (10%):</td><td>$315,50</td></tr>
+    </table>
+  </div>
+
+  <!-- BARRA TOTAL -->
+  <div class="total-bar">
+    <span class="label">Total:</span>
+    <span class="amount">$3.470,50</span>
+  </div>
+
+  <!-- TRIÁNGULOS INFERIORES -->
+  <div class="footer-shapes">
+    <svg viewBox="0 0 700 54" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="0,54 0,0 100,54" fill="#111"/>
+      <polygon points="0,0 80,0 160,54 80,54" fill="#e87f20"/>
+      <polygon points="590,54 700,0 700,54" fill="#111"/>
+      <polygon points="540,54 620,0 700,0 700,54 620,54" fill="#e87f20"/>
+    </svg>
+  </div>
+
+  <!-- TÉRMINOS Y CONDICIONES -->
+  <div class="terms-section">
+    <h4>Términos y Condiciones:</h4>
+    <p>El pago debe realizarse dentro de los 30 días siguientes a la fecha de emisión. Se aplicarán cargos por mora sobre saldos vencidos. Todos los precios están expresados en dólares americanos e incluyen los impuestos indicados.</p>
+  </div>
+
+</div>
+</body>
+</html>

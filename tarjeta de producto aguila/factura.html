@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Factura FC Barcelona</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #f0f0f0; display: flex; justify-content: center; padding: 40px 16px; }
+    .invoice-wrap { background: #fff; width: 680px; box-shadow: 0 4px 24px rgba(0,0,0,0.12); }
+    .header { background: #1a1a2e; padding: 24px 32px; display: flex; justify-content: space-between; align-items: center; }
+    .logo-area { display: flex; align-items: center; gap: 10px; }
+    .brand-text h2 { color: #fff; font-size: 18px; font-weight: 600; letter-spacing: 0.5px; }
+    .brand-text p { color: #aaa; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+    .invoice-title { color: #e83e5a; font-size: 32px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+    .red-bar { height: 4px; background: #e83e5a; }
+    .info-section { background: #2a2a3e; padding: 20px 32px; display: flex; justify-content: space-between; align-items: flex-start; }
+    .invoice-to p.label { color: #e83e5a; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .invoice-to h3 { color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .invoice-to address { color: #bbb; font-size: 11px; font-style: normal; line-height: 1.6; }
+    .invoice-meta table { border-collapse: collapse; }
+    .invoice-meta td { color: #ccc; font-size: 12px; padding: 2px 0 2px 16px; }
+    .invoice-meta td:first-child { color: #aaa; }
+    .invoice-meta td:last-child { color: #fff; font-weight: 600; text-align: right; }
+    .items-section { padding: 0 32px; }
+    .items-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .items-table thead tr { border-bottom: 2px solid #e8e8e8; }
+    .items-table thead td { font-size: 12px; font-weight: 700; color: #555; text-transform: uppercase; letter-spacing: 0.5px; padding: 14px 8px; }
+    .items-table tbody tr { border-bottom: 1px solid #f0f0f0; }
+    .items-table tbody tr:last-child { border-bottom: none; }
+    .items-table tbody td { font-size: 13px; color: #333; padding: 16px 8px; }
+    .col-sl { width: 40px; color: #999; font-size: 12px; }
+    .col-price, .col-qty, .col-total { text-align: right; }
+    .footer-section { padding: 20px 32px; display: flex; justify-content: space-between; align-items: flex-start; border-top: 1px solid #eee; margin-top: 8px; }
+    .thanks-block p.thanks { font-size: 13px; font-weight: 700; color: #1a1a2e; margin-bottom: 12px; }
+    .payment-title { font-size: 12px; font-weight: 700; color: #e83e5a; text-transform: uppercase; margin-bottom: 6px; }
+    .payment-block p { font-size: 11px; color: #666; line-height: 1.7; }
+    .payment-block span { color: #999; display: inline-block; width: 90px; }
+    .totals-block table { border-collapse: collapse; }
+    .totals-block td { font-size: 13px; padding: 4px 0 4px 24px; color: #555; }
+    .totals-block td:last-child { color: #333; font-weight: 500; text-align: right; }
+    .total-row td { border-top: 2px solid #1a1a2e; font-size: 15px !important; font-weight: 700 !important; color: #1a1a2e !important; padding-top: 8px !important; }
+    .terms-section { padding: 16px 32px 12px; border-top: 1px solid #ddd; }
+    .terms-section h4 { font-size: 12px; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; text-transform: uppercase; }
+    .terms-section p { font-size: 11px; color: #888; line-height: 1.6; }
+    .sign-section { padding: 8px 32px 28px; display: flex; justify-content: flex-end; }
+    .sign-box { text-align: center; border-top: 1px solid #aaa; padding-top: 6px; width: 160px; }
+    .sign-box p { font-size: 11px; color: #666; }
+  </style>
+</head>
+<body>
+  <div class="invoice-wrap">
+    <div class="header">
+      <div class="logo-area">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <polygon points="18,2 34,10 34,26 18,34 2,26 2,10" stroke="#e83e5a" stroke-width="2" fill="none"/>
+          <polygon points="18,8 28,13 28,23 18,28 8,23 8,13" stroke="#e83e5a" stroke-width="1.5" fill="none"/>
+        </svg>
+        <div class="brand-text">
+          <h2>Nombre de Marca</h2>
+          <p>Eslogan aquí</p>
+        </div>
+      </div>
+      <div class="invoice-title">Factura</div>
+    </div>
+    <div class="red-bar"></div>
+    <div class="info-section">
+      <div class="invoice-to">
+        <p class="label">Facturar a:</p>
+        <h3>Carlos Rodríguez</h3>
+        <address>
+          Calle 45 #23-10, Zona Rosa<br>
+          Bogotá, Colombia<br>
+          111111
+        </address>
+      </div>
+      <div class="invoice-meta">
+        <table>
+          <tr><td>N° Factura</td><td>F-2024</td></tr>
+          <tr><td>Fecha:</td><td>06 / 04 / 2026</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="items-section">
+      <table class="items-table">
+        <thead>
+          <tr>
+            <td class="col-sl">N°</td>
+            <td>Descripción del Artículo</td>
+            <td class="col-price">Precio</td>
+            <td class="col-qty">Cant.</td>
+            <td class="col-total">Total</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-sl">1</td>
+            <td>Diseño de Logotipo</td>
+            <td class="col-price">$50.000</td>
+            <td class="col-qty">1</td>
+            <td class="col-total">$50.000</td>
+          </tr>
+          <tr>
+            <td class="col-sl">2</td>
+            <td>Desarrollo de Sitio Web</td>
+            <td class="col-price">$20.000</td>
+            <td class="col-qty">3</td>
+            <td class="col-total">$60.000</td>
+          </tr>
+          <tr>
+            <td class="col-sl">3</td>
+            <td>Fotografía de Producto</td>
+            <td class="col-price">$10.000</td>
+            <td class="col-qty">2</td>
+            <td class="col-total">$20.000</td>
+          </tr>
+          <tr>
+            <td class="col-sl">4</td>
+            <td>Gestión de Redes Sociales</td>
+            <td class="col-price">$90.000</td>
+            <td class="col-qty">1</td>
+            <td class="col-total">$90.000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer-section">
+      <div class="thanks-block">
+        <p class="thanks">¡Gracias por su preferencia!</p>
+        <p class="payment-title">Información de Pago:</p>
+        <div class="payment-block">
+          <p><span>N° Cuenta:</span> 1234 5678 9012</p>
+          <p><span>Titular:</span> Nombre Empresa</p>
+          <p><span>Banco:</span> Agregue sus datos</p>
+        </div>
+      </div>
+      <div class="totals-block">
+        <table>
+          <tr><td>Subtotal:</td><td>$220.000</td></tr>
+          <tr><td>Impuesto:</td><td>0,00%</td></tr>
+          <tr class="total-row"><td>Total:</td><td>$220.000</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="terms-section">
+      <h4>Términos y Condiciones</h4>
+      <p>El pago debe realizarse dentro de los 30 días siguientes a la fecha de emisión. Se aplicarán cargos por mora del 2% mensual sobre saldos vencidos. Todos los precios incluyen IVA según corresponda.</p>
+    </div>
+    <div class="sign-section">
+      <div class="sign-box">
+        <p>Firma Autorizada</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
